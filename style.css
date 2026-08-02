@@ -1,0 +1,447 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: Sans-Serif, Verdana;
+    box-sizing: border-box;
+    text-align: center;
+    transition: .3s;
+}
+body {
+    scroll-behavior: smooth;
+}
+a {
+    text-decoration: none;
+}
+:root {
+    --main-color: #212121;
+    --main-link-color: #003344;
+    --main-link-color-th: #00334410;
+    --main-bg-color: #f3f3f3;
+    --main-bg-color-2th: #fefefe;
+    --section-color: #777;
+}
+.head-2 {
+    width: fit-content;
+    margin: auto;
+    position: relative;
+    padding: 30px;
+    color: var(--main-color);
+    font-weight: bold;
+}
+.head-2::before {
+    content: "";
+    height: 10px;
+    width: 10px;
+    background-color: var(--main-bg-color);
+    border: 2px solid var(--main-link-color);
+    position: absolute;
+    bottom: 6px;
+    left: calc(50% - 7px);
+    border-radius: 50%;
+    z-index: 1;
+}
+.head-2::after {
+    content: "";
+    height: 2px;
+    width: calc(100% - 60px);
+    background-color: var(--main-link-color);
+    position: absolute;
+    bottom: 12px;
+    left: 30px;
+    border-radius: 2px;
+}
+.projects .head-2::before,
+.contact .head-2::before {
+    background-color: var(--main-bg-color);
+}
+
+/* Start Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--main-bg-color);
+    box-shadow: 0 0 5px var(--main-color);
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+}
+.logo a {
+    position: relative;
+    text-decoration: none;
+    display: inline-block;
+    padding: 1.3rem;
+    color: var(--main-color);
+    font-weight: bold;
+    font-size: 2rem;
+}
+.logo a::before {
+    content: "";
+    height: 10px;
+    width: 10px;
+    background-color: var(--main-bg-color);
+    border: 2px solid var(--main-link-color);
+    position: absolute;
+    bottom: 6px;
+    left: 120px;
+    border-radius: 50%;
+    z-index: 1;
+}
+.logo a::after {
+    content: "";
+    height: 2px;
+    width: 200px;
+    background-color: var(--main-link-color);
+    position: absolute;
+    bottom: 12px;
+    left: 26px;
+    border-radius: 2px;
+}
+nav input {
+    display: none;
+}
+nav label {
+    display: flex;
+    flex-direction: column;
+    margin: 1.3rem;
+    cursor: pointer;
+}
+nav label span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 3px;
+    background-color: var(--main-color);
+    border-radius: 1px;
+    transition: .3s;
+}
+nav ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 79px;
+    width: 200px;
+    background-color: var(--main-bg-color-2th);
+    list-style: none;
+    box-shadow: 0 2px 2px #333;
+    transition: .4s ease;
+}
+nav ul a {
+    display: block;
+    padding: 20px;
+    text-decoration: none;
+    color: var(--main-color);
+    border-bottom: 2px solid #f3f3f3;
+}
+nav ul a:hover {
+    color: var(--main-link-color);
+    border-bottom: 2px solid
+    var(--main-link-color);
+}
+nav input:checked + label
+span:nth-child(1) {
+    transform: rotate(45deg)
+    translate(2px, 4.2px);
+}
+nav input:checked + label
+span:nth-child(2) {
+    display: none;
+}
+nav input:checked + label
+span:nth-child(3) {
+    transform: rotate(-45deg)
+    translate(2px, -4.2px);
+}
+nav input:checked ~ ul {
+    display: flex;
+    flex-direction: column;
+    right: 0;
+}
+@media (min-width: 760px) {
+    nav input {
+        display: none;
+    }
+    nav label {
+        display: none;
+    }
+    nav label span {
+        display: none;
+    }
+    nav ul {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        width: auto;
+        background-color:
+        var(--main-bg-color);
+        box-shadow: none;
+        transition: auto;
+    }
+    nav ul a {
+        display: block;
+        padding: 10px;
+        margin: 10px;
+        text-decoration: none;
+        color: var(--main-color);
+        border-bottom: none;
+    }
+}
+/* End Header */
+
+/* Start Hero Section */
+.hero {
+    min-height: calc(100% - 79px);
+    text-align: center;
+    background-color: var(--main-bg-color-2th);
+    align-content: center;
+}
+.hero h1 {
+    color: var(--main-link-color);
+    padding: 20px;
+}
+.hero div p {
+    color: var(--section-color);
+    padding: 5px;
+}
+.hero div + div {
+    margin: 10px;
+}
+.hero div a {
+    display: inline-block;
+    color: var(--main-bg-color);
+    padding: 10px 30px;
+    background-color: var(--main-link-color);
+    border-radius: 10px;
+    margin: 20px 5px;
+    border: 3px solid var(--main-link-color);
+}
+.hero div a.con {
+    color: var(--main-link-color);
+    background-color: var(--main-bg-color-2th);
+    transition: .3s;
+}
+.hero div a.con:hover {
+    color: var(--main-bg-color);
+    background-color: var(--main-link-color);
+}
+/* End Hero Section */
+
+/* Start About Section */
+.about {
+    background-color: var(--main-bg-color);
+}
+.img-p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    text-align: center;
+    align-items: center;
+}
+.img-p img {
+    display: block;
+    width: 250px;
+    border-radius: 30px;
+    border: 5px solid var(--section-color);
+    box-shadow: 0 0 10px var(--section-color);
+    margin: 20px;
+}
+.img-p div {
+    margin: 20px;
+    max-width: 500px;
+}
+.img-p p {
+    padding: 10px;
+    color: var(--section-color);
+}
+.dat-soci {
+    text-align: center;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+.data-p {
+    color: var(--section-color);
+    padding: 10px;
+}
+.data-p span {
+    color: var(--main-color);
+    font-weight: bold;
+}
+.data-p p {
+    border: 5px solid var(--main-color);
+    border-radius: 20px;
+    padding: 10px;
+    margin: 5px;
+}
+.data-p p:hover {
+    box-shadow: 0 0 5px 0 var(--main-color);
+}
+.social {
+    padding: 10px;
+}
+.social a {
+    margin: 10px;
+    color: var(--main-color);
+}
+.social a:hover {
+    color: var(--main-link-color);
+}
+.don a {
+    display: inline-block;
+    color: var(--main-bg-color);
+    padding: 10px 30px;
+    background-color: var(--main-link-color);
+    border-radius: 10px;
+    margin: 20px 5px;
+    border: 3px solid var(--main-link-color);
+}
+.don a.con {
+    color: var(--main-link-color);
+    background-color: var(--main-bg-color-2th);
+    transition: .3s;
+}
+.don a.con:hover {
+    color: var(--main-bg-color);
+    background-color: var(--main-link-color);
+}
+/* End About Section */
+
+
+/* Start Projects Section */
+.projects {
+    background-color: var(--main-bg-color-2th);
+}
+.projects .box {
+    display: inline-block;
+    min-width: 1fr;
+    max-width: 400px;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid var(--main-link-color);
+    margin: 20px;
+    box-shadow: 0 0 5px 0 var(--main-color);
+}
+.projects .box:hover {
+    box-shadow: 0 0 10px 0 var(--main-color);
+}
+.projects .box img {
+    width: 100%;
+}
+.projects .box div h3 {
+    text-align: left;
+    margin: 20px;
+}
+.projects .box div h3 a {
+    color: var(--main-link-color);
+}
+.projects .box div p {
+    text-align: left;
+    margin: 20px;
+    color: var(--section-color);
+}
+.projects .box .don {
+    text-align: left;
+    margin: 20px;
+}
+.projects .box .don a {
+    margin: 0;
+    margin-right: 5px;
+}
+/* End Projects Section */
+
+/* Start Skills Section */
+.skills {
+    background-color: var(--main-bg-color);
+}
+.skills > div {
+    padding: 20px;
+}
+.skills .box {
+    text-align: center;
+    align-content: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: inline-block;
+    margin: 5px;
+    border: 3px solid var(--main-link-color);
+    background-color: var(--main-link-color-th);
+    box-shadow: 0 0 5px 0 var(--main-color);
+}
+.skills .box:hover {
+    box-shadow: 0 0 10px 0 var(--main-color);
+}
+.skills .box span {
+    color: var(--main-link-color);
+    font-weight: bold;
+}
+/* End Skills Section */
+
+/* Start Contact Section */
+.contact {
+    background-color: var(--main-bg-color-2th);
+}
+.contact > div{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+}
+.contact address p,
+.contact address div {
+    font-style: normal;
+    text-align: left;
+    padding: 20px;
+    color: var(--section-color);
+}
+.contact address div span:first-of-type {
+    border: 2px solid var(--main-link-color);
+    padding: 5px;
+    border-radius: 50%;
+    background-color: var(--main-link-color-th);
+    margin-right: 5px;
+    font-size: 13px;
+}
+.contact form .cont {
+    display: block;
+    padding: 10px 20px;
+    margin: 20px;
+    width: calc(100% - 40px);
+    border: 2px solid var(--main-bg-color);
+    border-radius: 5px;
+    text-align: left;
+    resize: none;
+}
+.contact form textarea.cont {
+    height: 200px;
+}
+.contact form .cont:focus {
+    outline: none;
+    border: 2px solid var(--main-link-color);
+}
+.contact form .cont-btn {
+    display: block;
+    padding: 10px 20px;
+    margin: 20px;
+    width: calc(100% - 40px);
+    border: 2px solid var(--main-link-color);
+    background-color: var(--main-link-color-th);
+    color: var(--main-link-color);
+    border-radius: 5px;
+    font-weight: bold;
+}
+.contact form .cont-btn:hover {
+    background-color: var(--main-link-color);
+    color: var(--main-bg-color-2th);
+}
+/* End Contact Section */
+
+/* Start Footer */
+footer {
+    background-color: var(--main-bg-color);
+    box-shadow: 0 0 5px var(--main-color);
+}
+footer p {
+    padding: 25px;
+    color: var(--main-color);
+}
+/* End Footer */
